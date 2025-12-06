@@ -2,16 +2,19 @@ using System.Threading.Tasks;
 using BookStore.Web.Data;
 using BookStore.Web.Models;
 using BookStore.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BookStore.Web.Controllers;
 
+[Authorize(Roles = "Admin")]
 public class BooksController(IBookService bookService) : Controller
 {
     private readonly IBookService _bookService = bookService;
 
     // GET: BooksController
+    [AllowAnonymous]
     public async Task<IActionResult> Index(string search)
     {
         if (!string.IsNullOrEmpty(search))
@@ -25,6 +28,7 @@ public class BooksController(IBookService bookService) : Controller
     }
 
     // GET: BooksController/Details/5
+    [AllowAnonymous]
     public async Task<IActionResult> Details(int id)
     {
         var book = await _bookService.GetBookById(id);

@@ -1,10 +1,12 @@
 using System;
 using BookStore.Web.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookStore.Web.Data;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbContext<IdentityUser>(options)
 {
     public DbSet<Book> Books { get; set; }
     public DbSet<Category> Categories { get; set; }
@@ -70,29 +72,29 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             new Book { Id = 24, Title = "Dracula", Author = "Bram Stoker", CategoryId = 23, YearPublished = 1897, Description = "A gothic horror novel introducing Count Dracula and shaping vampire lore." }
         );
 
-        modelBuilder.Entity<Customer>().HasData(
-            new Customer
-            {
-                Id = 1,
-                Name = "Guest User 1",
-                Email = "guest1@example.com",
-                DateOfBirth = new DateOnly(2000, 10, 18)
-            },
-            new Customer
-            {
-                Id = 2,
-                Name = "Guest User 2",
-                Email = "guest2@example.com",
-                DateOfBirth = new DateOnly(1999, 10, 9)
-            },
-            new Customer
-            {
-                Id = 3,
-                Name = "Admin",
-                Email = "admin@example.com",
-                DateOfBirth = new DateOnly(1992, 2, 25)
-            }
-        );
+        // modelBuilder.Entity<Customer>().HasData(
+        //     new Customer
+        //     {
+        //         Id = 1,
+        //         Name = "Guest User 1",
+        //         Email = "guest1@example.com",
+        //         DateOfBirth = new DateOnly(2000, 10, 18)
+        //     },
+        //     new Customer
+        //     {
+        //         Id = 2,
+        //         Name = "Guest User 2",
+        //         Email = "guest2@example.com",
+        //         DateOfBirth = new DateOnly(1999, 10, 9)
+        //     },
+        //     new Customer
+        //     {
+        //         Id = 3,
+        //         Name = "Admin",
+        //         Email = "admin@example.com",
+        //         DateOfBirth = new DateOnly(1992, 2, 25)
+        //     }
+        // );
 
 
     }

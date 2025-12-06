@@ -1,23 +1,34 @@
 using BookStore.Web.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BookStore.Web.Controllers
 {
-    public class CartController(ICartService cartService) : Controller
+    [Authorize(Roles = "User")]
+    public class CartController(ICartService cartService, IAccountService accountService) : Controller
     {
-        private readonly int _currentUserId = 1; // Default: 1, To be changed later
+        private readonly IAccountService _accountService = accountService;
         private readonly ICartService _cartService = cartService;
+        //private readonly int _currentUserId = 1; // Default: 1, To be changed later
+
+        private async Task<int> GetCustomerId()
+        {
+            return await _accountService.GetCustomerIdAsync(User);
+        }
 
         // GET: CartController/userId
         public async Task<IActionResult> Index()
         {
-            var cartItems = await _cartService.GetCartItemsAsync(_currentUserId);
+            var customerId = await GetCustomerId();
+            var cartItems = await _cartService.GetCartItemsAsync(customerId);
             return View(cartItems);
         }
 
         public async Task<IActionResult> AddToCart(int bookId)
         {
-            await _cartService.AddToCartAsync(_currentUserId, bookId);
+            var customerId = await GetCustomerId();
+            await _cartService.AddToCartAsync(customerId, bookId);
             return RedirectToAction(nameof(BooksController.Index), "Books");
         }
 

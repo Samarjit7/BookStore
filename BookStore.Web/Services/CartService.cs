@@ -35,14 +35,14 @@ public class CartService(AppDbContext context) : ICartService
             };
             await _context.CartItems.AddAsync(newItem);
         }
-        else
-        {
-            // Increase Quantity of existing CartItem
-            if (existingItem.Quantity < 5)
-            {
-                existingItem.Quantity += 1;
-            }
-        }
+        // else
+        // {
+        //     // Increase Quantity of existing CartItem
+        //     if (existingItem.Quantity < 5)
+        //     {
+        //         existingItem.Quantity += 1;
+        //     }
+        // }
         await _context.SaveChangesAsync();
     }
 

@@ -1,11 +1,15 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace BookStore.Web.Models;
 
 public class Customer
 {
     public int Id { get; set; }
+
+    public string UserId { get; set; } = null!;
+    public IdentityUser User { get; set; } = null!;
 
     [Required]
     [StringLength(100, ErrorMessage = "Name cannot exceed 100 characters.")]
